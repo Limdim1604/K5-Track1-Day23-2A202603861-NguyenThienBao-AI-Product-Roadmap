@@ -8,14 +8,14 @@ Mẫu câu: *Ta tin rằng [làm X] cho [ai] sẽ [đạt kết quả Y]. Ta bi�
 
 | # | Việc, cho ai | Kết quả muốn đạt | Giả thuyết: Ta tin rằng … sẽ … | Chỉ số, ngưỡng, ngày kiểm chứng |
 |---|---|---|---|---|
-| 1 | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| 2 | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| 3 | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| 4 | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| 5 | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| 6 | | | | |
-| 7 | | | | |
-| 8 | | | | |
+| 1 | Pilot trợ lý AI hỗ trợ có duyệt hoàn phí đơn `noi_dia` (phạm vi 1 `order_id`), cho đội CSKH (4 → 20 NV) và khách gửi đơn nội địa | Giảm tải thao tác thủ công, tăng tỷ lệ đóng đúng ≤ 24h và kéo chi phí biến đổi xuống thấp hơn nhiều mức thủ công 12.000 đ/việc | Ta tin rằng triển khai trợ lý AI tra cứu vận đơn và soạn quyết định hoàn phí có CSKH duyệt cho đơn `noi_dia` sẽ rút ngắn thời gian xử lý mà vẫn giữ 0đ hoàn sai. Ta biết mình đúng khi tỷ lệ đóng ≤ 24h không mở lại 7 ngày đạt ≥ 85%, tỷ lệ sửa/bỏ < 15% và chi phí biến đổi ≤ 3.500 đ/việc trước ngày 60. | Đóng ≤ 24h không mở lại 7 ngày ≥ 85%, tỷ lệ sửa/bỏ < 15%, chi phí biến đổi ≤ 3.500 đ/việc, 0đ hoàn sai, trước ngày 60 |
+| 2 | Mở rộng bộ đề chuẩn 500 ca thật từ 12 depot và đo phút duyệt thực tế (việc chìm), cho nhóm Sản phẩm, QA và trưởng nhóm CSKH | Có đủ cỡ mẫu kiểm định để mở cổng lên Mức 1–2 và xác thực thời gian duyệt thật thay cho con số ước lượng 4 phút/lần | Ta tin rằng xây bộ đề 500 ca thật (2 QA chấm chéo) kết hợp bấm giờ thời gian duyệt thật của CSKH sẽ giúp loại lỗi ngoại biên và tính chính xác chi phí vận hành. Ta biết mình đúng khi bộ đề đạt ≥ 500 ca với độ khớp 2 QA ≥ 92% và hoàn tất đo phút duyệt trên ≥ 300 lượt trước ngày 30. | ≥ 500 ca thật, độ khớp 2 QA ≥ 92%, hoàn tất đo phút duyệt trên ≥ 300 lượt trước ngày 30 |
+| 3 | Hoàn thiện hồ sơ tuân thủ Luật AI VN (Điều 9, 11) và luồng đồng ý DLCN NĐ 356/2025 (việc chìm — bù đầu vào #5 `Chưa`), cho Pháp chế, CSKH và khách hàng | Đáp ứng đầy đủ yêu cầu pháp lý trước khi mở rộng tự động hóa mà không gây gián đoạn trải nghiệm gửi yêu cầu của khách | Ta tin rằng gắn thông báo tương tác AI (Điều 11), lập hồ sơ phân loại rủi ro (Điều 9) và thu thập đồng ý xử lý DLCN (NĐ 356/2025) cho quy trình hoàn phí sẽ giúp LogiX-VN đủ điều kiện lên Mức 2 an toàn về pháp lý. Ta biết mình đúng khi 100% phiên có nhãn AI và lưu vết đồng ý, Pháp chế ký duyệt hồ sơ và tỷ lệ khách bỏ giữa chừng < 5% trước ngày 45. | 100% phiên hiển thị nhãn AI và lưu vết đồng ý DLCN, Pháp chế ký duyệt hồ sơ, tỷ lệ bỏ giữa chừng < 5%, trước ngày 45 |
+| 4 | Tích hợp khóa chống hoàn tiền trùng theo `order_id` và đối soát sổ cái tự động, cho Kế toán và đội Vận hành hoàn phí | Ngăn chặn hoàn toàn rủi ro hoàn tiền 2 lần hoặc lệch sổ cái khi chuyển sang Mức 2 tự động một phần | Ta tin rằng bổ sung khóa chống hoàn trùng (`idempotency`) và chạy đối soát sổ cái hàng ngày cho luồng hoàn phí sẽ đảm bảo an toàn tài chính khi giảm tỷ lệ CSKH duyệt. Ta biết mình đúng khi tỷ lệ hoàn trùng = 0% trên ≥ 1.000 ca đối soát và giờ đối soát kế toán giảm ≥ 50% trước ngày 90. | 0đ hoàn trùng trên ≥ 1.000 ca, lệch sổ cái = 0%, giảm ≥ 50% giờ đối soát kế toán trước ngày 90 |
+| 5 | Mở rộng trợ lý AI xử lý hoàn phí cho nhóm đơn `hang_nang` (bổ sung luật biên bản đồng kiểm), cho CSKH chuyên trách và khách gửi hàng nặng | Giảm chi phí biến đổi nhóm `hang_nang` (đang là 8.220,73 đ/việc ở Day 13) xuống dưới 6.000 đ/việc với độ chính xác tương đương đơn nội địa | Ta tin rằng bổ sung quy tắc đọc biên bản hư hại/đồng kiểm vào luồng AI cho đơn `hang_nang` sẽ giảm tỷ lệ chuyển duyệt thủ công và hạ chi phí xử lý. Ta biết mình đúng khi chi phí biến đổi `hang_nang` ≤ 6.000 đ/việc, tỷ lệ mở lại 7 ngày < 4% và 0 lỗi gán oan hãng trên ≥ 500 ca trước ngày 150. | Chi phí biến đổi ≤ 6.000 đ/việc, mở lại 7 ngày < 4%, 0 lỗi gán oan hãng trên ≥ 500 ca trước ngày 150 |
+| 6 | Tóm tắt lịch sử khiếu nại dài và chuẩn hóa giọng điệu phản hồi, cho nhân viên CSKH | Rút ngắn thời gian đọc lại chuỗi trao đổi cũ và giữ giọng văn trả lời nhất quán | Ta tin rằng dùng tính năng AI tóm tắt chuỗi ticket và gợi ý giọng điệu chuẩn cho CSKH sẽ giúp nhân viên nắm ngữ cảnh nhanh hơn. Ta biết mình đúng khi thời gian đọc lịch sử giảm ≥ 30% và điểm đánh giá giọng điệu đạt ≥ 4,5/5 trên ≥ 200 ticket trước ngày 90. | Thời gian đọc lịch sử giảm ≥ 30%, điểm giọng điệu ≥ 4,5/5 trên ≥ 200 ticket trước ngày 90 |
+| 7 | Hỗ trợ xử lý hoàn phí theo SLA riêng cho nhóm đơn đối tác (`doi_tac`), cho đội vận hành đối tác và khách hàng doanh nghiệp | Giảm tồn đọng đối soát hoàn phí đối tác cuối kỳ mà không sai điều khoản hợp đồng | Ta tin rằng số hóa bảng SLA đối tác và cho AI đối chiếu điều khoản hoàn phí nhóm `doi_tac` sẽ tăng tốc độ đóng yêu cầu. Ta biết mình đúng khi tỷ lệ đóng đúng ≤ 24h đạt ≥ 80% và 0 lỗi sai điều khoản trên ≥ 300 ca trước ngày 180. | Đóng đúng ≤ 24h ≥ 80%, 0 lỗi sai điều khoản trên ≥ 300 ca trước ngày 180 |
+| 8 | Tự động xử lý hoàn phí cho nhóm đơn quốc tế (`quoc_te`), cho đội khiếu nại vận chuyển quốc tế | Cắt giảm chi phí xử lý đơn xuyên biên giới có nhiều quy định hải quan và hãng bay | Ta tin rằng dùng AI tra cứu chứng từ hải quan và tính hoàn phí đơn `quoc_te` sẽ tiết kiệm chi phí so với xử lý thủ công 12.000 đ/việc. Ta biết mình đúng khi chi phí biến đổi < 10.000 đ/việc và 0 lỗi quy định hải quan trên ≥ 300 ca trước ngày 270. | Chi phí biến đổi < 10.000 đ/việc, 0 lỗi quy định hải quan trên ≥ 300 ca trước ngày 270 |
 | 9 | | | | |
 | 10 | | | | |
 
@@ -25,15 +25,15 @@ Cột **Điểm** và **Hạng** để trống: chạy `python3 scripts/tinh_die
 
 | # | Độ phủ (1–5) | Tác động (1–5) | Tự tin (0,5 / 0,8 / 1) | Công sức (1–5) | Sẵn sàng dữ liệu (0–1) | Sẵn sàng đánh giá (0–1) | Rủi ro bị nuốt (0–1) | Điểm | Hạng | Chọn | Lý do |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | | | | |
-| 2 | | | | | | | | | | | |
-| 3 | | | | | | | | | | | |
-| 4 | | | | | | | | | | | |
-| 5 | | | | | | | | | | | |
-| 6 | | | | | | | | | | | |
-| 7 | | | | | | | | | | | |
-| 8 | | | | | | | | | | | |
+| 1 | 5 | 5 | 1 | 2 | 0,8 | 0,7 | 0,2 | 9,84 | 1 | Tự làm | Số đo Day 13 (2.695,64 đ/việc so với 12.000 đ thủ công) và Gate 1 (1,0/110 trials) chứng minh tác động lớn; dữ liệu vận đơn riêng nên rủi ro bị nuốt thấp (0,2). |
+| 2 | 4 | 4 | 0,8 | 2 | 0,8 | 0,6 | 0,1 | 5,17 | 4 | Tự làm | Đổi thứ hạng lên tầng Bây giờ trước việc 4 vì bộ đề 500 ca và phút duyệt thật là điều kiện tiên quyết để mở cổng Mức 1 (hiện mới có 140 trials ở Day 09). |
+| 3 | 5 | 4 | 0,8 | 2 | 0,7 | 0,5 | 0,1 | 6,08 | 2 | Tự làm | Hạn cứng pháp lý (Luật AI VN Điều 9, 11 và NĐ 356/2025); NV0 ghi Chưa nên phải làm ngay ở tầng Bây giờ trước khi mở rộng Mức 2. |
+| 4 | 5 | 5 | 0,8 | 3 | 0,7 | 0,6 | 0,1 | 5,23 | 3 | Tự làm | Bảo vệ an toàn tài chính (0đ hoàn trùng) khi chuyển sang Mức 2; công sức 3 và phụ thuộc dữ liệu từ pilot Mức 1 nên xếp sau việc 2 để vào cuối tầng Bây giờ / đầu tầng Tiếp theo. |
+| 5 | 3 | 4 | 0,8 | 3 | 0,6 | 0,6 | 0,2 | 2,30 | 5 | Tự làm | Số đo Day 13 cho thấy `hang_nang` đang tốn 8.220,73 đ/việc; biên độ cải thiện tốt nhưng cần chuẩn hóa ảnh biên bản đồng kiểm nên đưa vào tầng Tiếp theo. |
+| 6 | 4 | 2 | 0,8 | 2 | 0,8 | 0,5 | 0,9 | 1,45 | 6 | Mua | Rủi ro bị nuốt rất cao (0,9) vì tính năng tóm tắt và chỉnh giọng đã tích hợp sẵn trong các nền tảng CRM/helpdesk và mô hình nền; không đáng tự xây. |
+| 7 | 2 | 3 | 0,5 | 4 | 0,3 | 0,3 | 0,2 | 0,44 | 7 | Chờ | Tự tin thấp (0,5), sẵn sàng dữ liệu SLA đối tác mới 0,3 và công sức cao (4); chờ ổn định `noi_dia` và số hóa hợp đồng đối tác, xem lại ngày 90. |
+| 8 | 1 | 2 | 1 | 5 | 0,3 | 0,2 | 0,2 | 0,23 | 8 | Không làm | Số đo Day 13 xác nhận chi phí biến đổi `quoc_te` là 22.515,17 đ/việc, đắt gần gấp đôi thủ công (12.000 đ/việc), công sức tích hợp hải quan cao (5), độ phủ thấp (1). |
 | 9 | | | | | | | | | | | |
 | 10 | | | | | | | | | | | |
 
-- Vì sao việc hạng 1 đứng đầu: <!-- Điền: 1–2 câu, dẫn về hệ số nào -->
+- Vì sao việc hạng 1 đứng đầu: Việc 1 (pilot hoàn phí đơn `noi_dia`) đứng hạng 1 với 9,84 điểm nhờ Độ phủ 5, Tác động 5, Tự tin 1 (được hậu thuẫn bởi số đo thật Day 13: chi phí 2.695,64 đ/việc so với 12.000 đ thủ công và Gate 1 đạt 1,0/110 trials), đồng thời Rủi ro bị nuốt thấp (0,2) do gắn chặt dữ liệu vận đơn và quy trình hoàn phí nội bộ của LogiX-VN.

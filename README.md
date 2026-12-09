@@ -105,10 +105,10 @@ Giờ tính từ lúc bắt đầu thực hành; trên lịch của slide (trang
 
 ## 1. Thông tin người nộp
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Lớp: <!-- Điền -->
-- Sản phẩm AI: <!-- Điền: một câu, sản phẩm làm gì, cho ai -->
+- Họ và tên: Nguyễn Thiên Bảo
+- Mã học viên: 2A202603861
+- Lớp: Track 1
+- Sản phẩm AI: LogiX-VN — trợ lý AI hỗ trợ xử lý yêu cầu hoàn phí giao hàng trễ/hỏng cho khách hàng và đội CSKH (40 nhân viên, 12 depot, ~45.000 yêu cầu/tháng).
 
 | Nhiệm vụ | File |
 |---|---|
